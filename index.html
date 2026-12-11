@@ -8,38 +8,95 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 <style>
-body{margin:0;background:#12201A}
+body{margin:0;background:#F4F5F1}
 a{color:#12201A}a:hover{color:#B85A1C}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>
+@keyframes vapor{0%{transform:translate(0,40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translate(60px,-620px) scale(1.9);opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vapor{position:absolute;bottom:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(235,243,237,.55),rgba(235,243,237,0) 68%);filter:blur(16px);animation:vapor 8s ease-in infinite;pointer-events:none}
+.pt{opacity:0;animation:entra .7s ease forwards}
+.chip{font:600 14px 'Instrument Sans',sans-serif;color:#F4F5F1;background:rgba(244,245,241,.08);border:1px solid #4A5A50;border-radius:999px;padding:9px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:#E8833A;color:#12201A;border-color:#E8833A}
+.chip:focus-visible,#email:focus-visible,.btn:focus-visible{outline:2px solid #E8833A;outline-offset:3px}
+#email{font:500 17px 'Instrument Sans',sans-serif;padding:16px 22px;border-radius:999px;border:1px solid #4A5A50;background:rgba(18,32,26,.7);color:#F4F5F1;min-width:240px;flex:1}
+#email::placeholder{color:#8FA096}
+@media (prefers-reduced-motion:reduce){.vapor{display:none}.pt{animation:none;opacity:1}}
+</style>
 </head>
 <body>
 <div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: #12201A; background: #F4F5F1; width: 100%">
 
-<header style="background: linear-gradient(90deg, rgba(18,32,26,.94) 0%, rgba(18,32,26,.80) 45%, rgba(18,32,26,.5) 100%), url(fundo.webp) center / cover #12201A; color: #F4F5F1; min-height: 100vh; display: flex; flex-direction: column">
-<nav style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<a href="#topo" style="color: #F4F5F1; text-decoration: none; display: flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px"><img src="logo-simbolo.webp" alt="" width="44" height="44" style="display: block">biomesa</a>
+<header style="background: linear-gradient(90deg, rgba(18,32,26,.94) 0%, rgba(18,32,26,.80) 45%, rgba(18,32,26,.5) 100%), url(fundo.webp) center / cover #12201A; color: #F4F5F1; min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div class="vapor" style="left:2%;animation-delay:0s"></div><div class="vapor" style="left:22%;animation-delay:3s"></div><div class="vapor" style="left:44%;animation-delay:1.5s"></div><div class="vapor" style="left:64%;animation-delay:5s"></div><div class="vapor" style="left:82%;animation-delay:2.2s"></div>
+<nav style="position: relative; z-index: 2; width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="#topo" style="color: #F4F5F1; text-decoration: none; display: flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px"><img src="logo-simbolo.webp" alt="" width="56" height="56" style="display: block"><span style="display: flex; flex-direction: column; gap: 5px"><span style="line-height: 1">biomesa</span><span style="font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #C9D0C6; line-height: 1">Consultoria · Hotelaria &amp; Restauração</span></span></a>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
 <a href="mailto:geral@biomesa.pt" style="background: #E8833A; color: #12201A; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px">Em breve</a>
 </div>
 </nav>
-<section id="topo" style="width: 100%; box-sizing: border-box; flex: 1; align-content: center; max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+<section id="topo" style="position: relative; z-index: 2; width: 100%; box-sizing: border-box; flex: 1; align-content: center; max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
 <div style="flex: 999 1 560px; min-width: 0">
 <p style="margin: 0 0 20px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #E8833A; font-weight: 600">Em breve · Consultoria de sustentabilidade na hotelaria</p>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -2px">Menos carbono no prato.<br>Mais margem na cozinha.</h1>
 <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #C9D0C6; max-width: 620px">Estamos a preparar uma consultoria técnica dedicada à hotelaria e restauração: cálculo da pegada carbónica de menus, redução de desperdício alimentar e relatórios de sustentabilidade com rigor científico e conhecimento real de cozinha.</p>
-<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
-<a href="mailto:geral@biomesa.pt?subject=Quero%20ser%20avisado%20no%20lan%C3%A7amento%20da%20Biomesa" style="background: #E8833A; color: #12201A; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 999px">Ser avisado no lançamento</a>
+<form id="aviso" style="margin-top: 40px; max-width: 620px" novalidate>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<input id="email" type="email" name="email" placeholder="O seu email" autocomplete="email" required aria-label="O seu email">
+<button class="btn" type="submit" style="background: #E8833A; color: #12201A; font: 600 17px 'Instrument Sans', sans-serif; padding: 16px 28px; border-radius: 999px; border: 0; cursor: pointer">Avisem-me</button>
 </div>
+<label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.5; color: #A9B3AB"><input id="rgpd" type="checkbox" style="margin-top: 3px; accent-color: #E8833A">Autorizo o registo deste endereço apenas para aviso de lançamento da Biomesa. Remoção disponível a qualquer momento.</label>
+<p id="msg" role="status" style="margin: 12px 0 0; font-size: 15px; color: #E8833A; min-height: 20px"></p>
+</form>
 </div>
-<div style="flex: 1 1 300px; border-top: 1px solid #3A4A40; padding-top: 24px; display: flex; flex-direction: column; gap: 18px; font-size: 16px; color: #C9D0C6">
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">01</span>Biologia aplicada à cadeia alimentar</div>
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">02</span>Experiência real de cozinha profissional</div>
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">03</span>Eficiência operacional e controlo de custos</div>
+<div style="flex: 1 1 340px; border-top: 1px solid #3A4A40; padding-top: 24px; display: flex; flex-direction: column; gap: 22px; font-size: 16px; color: #C9D0C6">
+<div style="background: rgba(18,32,26,.62); border: 1px solid #3A4A40; border-radius: 20px; padding: 22px; backdrop-filter: blur(6px)">
+<p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #E8833A; font-weight: 600">Experimente · a proteína do prato</p>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 10px"><span id="num" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: #F4F5F1">49,9</span><span style="font-size: 14px; color: #A9B3AB">kg CO₂eq por 100 g de proteína</span></div>
+<div style="height: 8px; background: #26372E; border-radius: 99px; margin: 14px 0 16px; overflow: hidden"><div id="barra" style="height: 100%; width: 100%; background: linear-gradient(90deg, #2F6B40, #E8833A); border-radius: 99px; transition: width .9s cubic-bezier(.2,.8,.2,1)"></div></div>
+<div id="chips" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+<p style="margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #8FA096">Valores médios globais, ilustrativos. *Lentilhas: categoria «outras leguminosas». Vaca: gado de carne. Peixe: de aquacultura. Fonte: Poore &amp; Nemecek (2018), Science, via Our World in Data.</p>
+</div>
+<div class="pt" style="animation-delay: .4s; display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">01</span>Biologia aplicada à cadeia alimentar</div>
+<div class="pt" style="animation-delay: .9s; display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">02</span>Experiência real de cozinha profissional</div>
+<div class="pt" style="animation-delay: 1.4s; display: flex; gap: 14px; align-items: baseline"><span style="color: #E8833A; font-weight: 700">03</span>Eficiência operacional e controlo de custos</div>
 </div>
 </section>
 </header>
 
 </div>
+<script>
+(function(){
+var dados=[["Vaca",49.89],["Porco",7.61],["Peixe",5.98],["Frango",5.70],["Tofu",1.98],["Lentilhas*",0.84],["Ervilhas",0.44]];
+var num=document.getElementById('num'),barra=document.getElementById('barra'),chips=document.getElementById('chips');
+var atual=49.89,anim,auto=true,btns=[];
+function mostra(v){num.textContent=v.toFixed(1).replace('.',',')}
+function vai(i,manual){
+  if(manual)auto=false;
+  var alvo=dados[i][1],ini=atual,t0=null;
+  btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+  barra.style.width=Math.max(2,alvo/49.89*100)+'%';
+  cancelAnimationFrame(anim);
+  (function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);atual=ini+(alvo-ini)*e;mostra(atual);if(p<1)anim=requestAnimationFrame(f)})(performance.now());
+}
+dados.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d[0];b.setAttribute('aria-pressed',i===0?'true':'false');b.onclick=function(){vai(i,true)};chips.appendChild(b);btns.push(b)});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setTimeout(function(){if(auto)vai(5,false)},2600);
+  setTimeout(function(){if(auto)vai(0,false)},6200);
+}
+var f=document.getElementById('aviso'),msg=document.getElementById('msg');
+var CHAVE='CHAVE_WEB3FORMS';
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Escreva um email válido.';return}
+  if(!document.getElementById('rgpd').checked){msg.textContent='Tem de aceitar para o podermos avisar.';return}
+  if(CHAVE==='CHAVE_WEB3FORMS'){location.href='mailto:geral@biomesa.pt?subject='+encodeURIComponent('Pedido de aviso de lançamento — Biomesa')+'&body='+encodeURIComponent('Pretendo receber informação quando o serviço estiver disponível.\n\nEmail: '+em);return}
+  msg.textContent='A enviar…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CHAVE,subject:'Aviso de lançamento Biomesa',email:em,consentimento:'sim'})}).then(function(r){return r.json()}).then(function(j){if(j.success){msg.textContent='Obrigado! Avisamos no lançamento.';f.reset()}else{msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'}}).catch(function(){msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'});
+});
+})();
+</script>
 </body>
 </html>
