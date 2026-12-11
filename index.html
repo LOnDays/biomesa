@@ -49,6 +49,7 @@ a{color:#12201A}a:hover{color:#B85A1C}
 <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 14px; line-height: 1.5; color: #A9B3AB"><input id="rgpd" type="checkbox" style="margin-top: 3px; accent-color: #E8833A">Autorizo o registo deste endereço apenas para aviso de lançamento da Biomesa. Remoção disponível a qualquer momento.</label>
 <p id="msg" role="status" style="margin: 12px 0 0; font-size: 15px; color: #E8833A; min-height: 20px"></p>
 </form>
+<p style="margin: 28px 0 0; font-size: 15px; color: #A9B3AB">Contacto: <a href="mailto:geral@biomesa.pt" style="color: #F4F5F1; text-decoration: underline; text-underline-offset: 3px">geral@biomesa.pt</a></p>
 </div>
 <div style="flex: 1 1 340px; border-top: 1px solid #3A4A40; padding-top: 24px; display: flex; flex-direction: column; gap: 22px; font-size: 16px; color: #C9D0C6">
 <div style="background: rgba(18,32,26,.62); border: 1px solid #3A4A40; border-radius: 20px; padding: 22px; backdrop-filter: blur(6px)">
@@ -94,7 +95,7 @@ f.addEventListener('submit',function(e){
   if(!document.getElementById('rgpd').checked){msg.textContent='Tem de aceitar para o podermos avisar.';return}
   if(CHAVE==='CHAVE_WEB3FORMS'){location.href='mailto:geral@biomesa.pt?subject='+encodeURIComponent('Pedido de aviso de lançamento — Biomesa')+'&body='+encodeURIComponent('Pretendo receber informação quando o serviço estiver disponível.\n\nEmail: '+em);return}
   msg.textContent='A enviar…';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CHAVE,subject:'Aviso de lançamento Biomesa',email:em,consentimento:'sim'})}).then(function(r){return r.json()}).then(function(j){if(j.success){msg.textContent='Obrigado! Avisamos no lançamento.';f.reset()}else{msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'}}).catch(function(){msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'});
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CHAVE,subject:'Aviso de lançamento Biomesa',email:em,consentimento:'sim'})}).then(function(r){return r.json()}).then(function(j){if(j.success){msg.textContent='Email registado. Enviaremos aviso quando a Biomesa avançar.';f.reset()}else{msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'}}).catch(function(){msg.textContent='Não foi possível enviar. Escreva-nos para geral@biomesa.pt.'});
 });
 })();
 </script>
